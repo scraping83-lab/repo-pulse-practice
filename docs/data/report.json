@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-04 18:15 UTC",
+  "runs": 2,
+  "minutes": 1.0,
+  "cost_usd": 0.01,
+  "workflows": [
+    {
+      "workflow": "Report",
+      "runs": 1,
+      "minutes": 1.0,
+      "cost": 0.01
+    }
+  ],
+  "open_issues": 0,
+  "median_issue_age_days": 0,
+  "merged_prs": 0,
+  "median_merge_hours": 0
+}
