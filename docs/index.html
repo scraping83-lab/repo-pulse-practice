@@ -43,11 +43,11 @@
         document.getElementById("generated").textContent = report.generated_at;
         document.getElementById("runs").textContent = report.runs;
         document.getElementById("minutes").textContent = report.minutes;
-        document.getElementById("cost").textContent = "$" + report.cost_usd.toFixed(2);
+        document.getElementById("cost").textContent = "$" + (report.cost_usd ?? 0).toFixed(2);
         document.getElementById("issues").textContent = report.open_issues;
         document.getElementById("age").textContent = report.median_issue_age_days;
         document.getElementById("merge").textContent = report.median_merge_hours;
-        const rows = report.workflows.map(w => `<tr><td>${w.workflow}</td><td>${w.runs}</td><td>${w.minutes}</td><td>$${w.cost.toFixed(2)}</td></tr>`);
+        const rows = (report.workflows ?? []).map(w => `<tr><td>${w.workflow}</td><td>${w.runs}</td><td>${w.minutes}</td><td>$${w.cost.toFixed(2)}</td></tr>`);
         document.getElementById("workflows").innerHTML = rows.join("");
         document.getElementById("chart").src = "chart.png?v=" + encodeURIComponent(report.generated_at);
       })

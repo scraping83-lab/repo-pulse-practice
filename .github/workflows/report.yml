@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
   actions: read
-  issues: read
+  issues: write
   pull-requests: read
 
 jobs:
@@ -32,6 +32,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
       - run: cat docs/data/report.json
+      - name: Open an issue when the report fails
+        if: failure()
+        uses: actions/github-script@v8
+        with:
+          script: |
+            await github.rest.issues.create({ ...context.repo, title: "Report run failed", body: `The report workflow failed on ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}` });
       - name: Commit the report
         if: github.event_name != 'push' && github.event_name != 'pull_request'
         uses: stefanzweifel/git-auto-commit-action@v7
