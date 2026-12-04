@@ -12,9 +12,14 @@ permissions:
   actions: read
   issues: read
   pull-requests: read
+  pages: write
+  id-token: write
 jobs:
   report:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,23 +40,12 @@ jobs:
         with:
             commit_message: "Update the report [skip ci]"
             file_pattern: docs/data/* 
-  deploy:
-    needs: report
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps: 
-      - uses: actions/checkout@v7
-        with: 
-          ref: main
       - id: pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
-      - uses: actions/deploy-pages@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/deploy-pages@v5
