@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-04 18:16 UTC",
-  "runs": 3,
-  "minutes": 2.0,
-  "cost_usd": 0.02,
+  "generated_at": "2026-12-04 18:22 UTC",
+  "runs": 8,
+  "minutes": 7.0,
+  "cost_usd": 0.06,
   "workflows": [
     {
       "workflow": "Report",
-      "runs": 2,
-      "minutes": 2.0,
-      "cost": 0.02
+      "runs": 7,
+      "minutes": 7.0,
+      "cost": 0.06
     }
   ],
-  "open_issues": 0,
+  "open_issues": 1,
   "median_issue_age_days": 0,
-  "merged_prs": 0,
-  "median_merge_hours": 0
+  "merged_prs": 1,
+  "median_merge_hours": 0.0
 }
