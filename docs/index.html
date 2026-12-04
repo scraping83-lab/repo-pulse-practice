@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Repository pulse</title>
+  <style>
+    body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 40px; background: #0d1117; color: #e6edf3; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 16px; margin-top: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 160px); gap: 16px; margin: 24px 0; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; }
+    .card .value { font-size: 28px; font-weight: 600; }
+    .card .label { color: #8b949e; font-size: 13px; }
+    table { border-collapse: collapse; margin-top: 8px; }
+    td, th { padding: 6px 14px 6px 0; text-align: left; border-bottom: 1px solid #30363d; }
+    img { max-width: 720px; margin-top: 8px; }
+    footer { color: #8b949e; font-size: 12px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>Repository pulse</h1>
+  <p>Generated <span id="generated">n/a</span></p>
+  <div class="grid">
+    <div class="card"><div class="value" id="runs">n/a</div><div class="label">workflow runs</div></div>
+    <div class="card"><div class="value" id="minutes">n/a</div><div class="label">compute minutes</div></div>
+    <div class="card"><div class="value" id="cost">n/a</div><div class="label">compute cost at list price</div></div>
+    <div class="card"><div class="value" id="issues">n/a</div><div class="label">open issues</div></div>
+    <div class="card"><div class="value" id="age">n/a</div><div class="label">median issue age, days</div></div>
+    <div class="card"><div class="value" id="merge">n/a</div><div class="label">median time to merge, hours</div></div>
+  </div>
+  <h2>Cost by workflow</h2>
+  <table>
+    <thead><tr><th>Workflow</th><th>Runs</th><th>Minutes</th><th>Cost</th></tr></thead>
+    <tbody id="workflows"></tbody>
+  </table>
+  <h2>Compute minutes over time</h2>
+  <img id="chart" alt="Compute minutes over time">
+  <footer>Source: the GitHub REST API, refreshed by the Report workflow.</footer>
+  <script>
+    fetch("data/report.json", { cache: "no-cache" })
+      .then(response => response.json())
+      .then(report => {
+        document.getElementById("generated").textContent = report.generated_at;
+        document.getElementById("runs").textContent = report.runs;
+        document.getElementById("minutes").textContent = report.minutes;
+        document.getElementById("cost").textContent = "$" + report.cost_usd.toFixed(2);
+        document.getElementById("issues").textContent = report.open_issues;
+        document.getElementById("age").textContent = report.median_issue_age_days;
+        document.getElementById("merge").textContent = report.median_merge_hours;
+        const rows = report.workflows.map(w => `<tr><td>${w.workflow}</td><td>${w.runs}</td><td>${w.minutes}</td><td>$${w.cost.toFixed(2)}</td></tr>`);
+        document.getElementById("workflows").innerHTML = rows.join("");
+        document.getElementById("chart").src = "chart.png?v=" + encodeURIComponent(report.generated_at);
+      })
+      .catch(() => { document.getElementById("generated").textContent = "no report yet"; });
+  </script>
+</body>
+</html>
