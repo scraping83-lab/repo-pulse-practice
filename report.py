@@ -55,7 +55,7 @@ merge_hours = [
     (datetime.strptime(p["merged_at"], FMT) - datetime.strptime(p["created_at"], FMT)).total_seconds() / 3600
     for p in merged
 ]
-report["open_issues"] = len(issues)
+report["open_issues"] = len(issue)
 report["median_issue_age_days"] = sorted(ages)[len(ages) // 2] if ages else 0
 report["merged_prs"] = len(merged)
 report["median_merge_hours"] = round(sorted(merge_hours)[len(merge_hours) // 2], 1) if merge_hours else 0
